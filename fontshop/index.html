@@ -108,6 +108,15 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   .tip{background:#fff6d6;border-radius:14px;padding:10px 14px;font-size:14px;margin-top:12px}
 
+  .tester{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;margin:14px 0}
+  .tester h4{margin:0 0 8px;font-size:18px;font-family:'LantaoHead','Mali',sans-serif;font-weight:400}
+  .tester textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;resize:none;color:var(--ink);background:var(--cream)}
+  .tester .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .tester .seg button{border:1.5px solid var(--olive);background:#fff;color:var(--olive-d);border-radius:99px;padding:4px 14px}
+  .tester .seg button.on{background:var(--olive);color:#fff}
+  .tester input[type=range]{flex:1;min-width:120px;accent-color:var(--olive)}
+  .tester canvas{width:100%;display:block;background:var(--cream);border-radius:12px;margin-top:6px}
+  .tester .note{font-size:12px;color:var(--muted)}
   .line-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;background:#06c755;color:#fff;
             text-decoration:none;font-weight:700;border-radius:99px;padding:12px 18px;box-shadow:0 6px 18px rgba(6,199,85,.35);display:flex;gap:8px;align-items:center}
   .line-fab svg{width:22px;height:22px}
@@ -294,6 +303,11 @@ function showFont(f){
     '<div class="muted" style="margin-top:-8px;margin-bottom:10px">' + esc(f.en) + '</div>' +
     '<div class="gallery">' + f.images.map(function(i){ return '<img src="' + esc(img(i)) + '" alt="">'; }).join('') + '</div>' +
     '<p>' + esc(f.desc) + '</p>' +
+    '<div class="tester" id="tester" hidden><h4>ลองพิมพ์ดู ✍️</h4>' +
+      '<textarea id="tText" rows="2" maxlength="120">ถั่วสามเม็ด อยู่ฝักเดียวกัน\nLike peas in a pod!</textarea>' +
+      '<div class="row"><span class="seg" id="tW"><button data-w="regular" class="on">Regular</button> <button data-w="bold">Bold</button></span>' +
+      '<input type="range" id="tSize" min="20" max="72" value="36" aria-label="ขนาด"></div>' +
+      '<canvas id="tCanvas"></canvas><div class="note">ภาพตัวอย่างจากฟอนต์จริง ซื้อแล้วได้ไฟล์ .ttf ไปติดตั้งในเครื่องค่ะ</div></div>' +
     '<h3 style="margin:16px 0 4px;font-size:18px">เลือกไลเซนส์</h3>' +
     online.map(function(l){
       return '<label class="lic"><input type="radio" name="lic" value="' + esc(l.id) + '"' + (cur.lic && cur.lic.id === l.id ? ' checked' : '') + '>' +
@@ -302,6 +316,7 @@ function showFont(f){
     (quote.length ? '<div class="quote">ต้องการ ' + quote.map(function(l){ return esc(l.name.replace(/^เพิ่ม:\s*/, '')); }).join(' · ') +
       ' หรือบริษัทพนักงานเยอะ ' + (cfg.lineUrl ? '<a href="' + esc(lineLink(cfg.lineUrl)) + '" target="_blank" rel="noopener">ทัก LINE ขอใบเสนอราคา</a>' : 'ทักมาขอใบเสนอราคาได้เลย') + '</div>' : '') +
     (cfg.open ? '<button class="btn" data-act="toInfo">ซื้อเลย</button>' : '<button class="btn" disabled>ร้านปิดรับออเดอร์ชั่วคราว</button>'));
+  initTester(f.id);
   $('panel').querySelectorAll('input[name=lic]').forEach(function(r){
     r.addEventListener('change', function(){ cur.lic = online.filter(function(l){ return l.id === r.value; })[0]; });
   });
@@ -512,6 +527,77 @@ function qrDataUrl(text){
   return c.toDataURL('image/png');
 }
 window._pp = promptpayPayload; // สำหรับทดสอบ
+
+/* ---------- กล่องลองพิมพ์ ----------
+   ไม่ส่งไฟล์ฟอนต์จริงขึ้นเว็บ: ใช้ฟอนต์ที่ไม่มีรูปตัวอักษร (มีแค่กฎวางสระ/วรรณยุกต์) ให้ HarfBuzz จัดตำแหน่ง
+   แล้ววาดตัวอักษรจากรูปภาพ (tools/make_tester.py) */
+var hbMod = null, tcache = {};
+function loadHB(){ return hbMod || (hbMod = import('./hb/index.mjs')); }
+function loadWeight(id, w){
+  var k = id + '-' + w;
+  if (!tcache[k]) tcache[k] = Promise.all([
+    loadHB(),
+    fetch('fonts/' + k + '-metrics.ttf').then(function(r){ if (!r.ok) throw 0; return r.arrayBuffer(); }),
+    fetch('fonts/' + k + '-atlas.json').then(function(r){ if (!r.ok) throw 0; return r.json(); }),
+    new Promise(function(res, rej){ var im = new Image(); im.onload = function(){ res(im); }; im.onerror = rej; im.src = 'fonts/' + k + '-atlas.png'; })
+  ]).then(function(a){
+    var hb = a[0], font = new hb.Font(new hb.Face(new hb.Blob(a[1])));
+    return { hb:hb, font:font, map:a[2], img:a[3] };
+  });
+  return tcache[k];
+}
+function initTester(id){
+  var st = { w:'regular' }, box = $('tester'), t = $('tText'), sz = $('tSize'), cv = $('tCanvas');
+  var draw = function(){
+    loadWeight(id, st.w).then(function(F){ box.hidden = false; render(F, t.value, +sz.value, cv); }).catch(function(){ box.hidden = true; });
+  };
+  t.addEventListener('input', draw); sz.addEventListener('input', draw);
+  $('tW').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    st.w = b.getAttribute('data-w');
+    $('tW').querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    draw();
+  });
+  draw();
+}
+function shapeLine(F, text){
+  var buf = new F.hb.Buffer(); buf.addText(text); buf.guessSegmentProperties(); F.hb.shape(F.font, buf);
+  var info = buf.getGlyphInfos(), pos = buf.getGlyphPositions(), out = [], x = 0;
+  for (var i = 0; i < info.length; i++){
+    out.push({ g:info[i].codepoint, c:info[i].cluster, x:x + pos[i].xOffset, y:pos[i].yOffset, adv:pos[i].xAdvance });
+    x += pos[i].xAdvance;
+  }
+  if (buf.destroy) buf.destroy();
+  return out;
+}
+function render(F, text, size, cv){
+  var dpr = Math.min(window.devicePixelRatio || 1, 3), W = cv.clientWidth || 300, pad = 12;
+  var M = F.map, sc = size / M.upem, k = size / M.em, lh = (M.asc - M.desc) * sc * 1.15;
+  var maxW = (W - pad * 2) / sc, lines = [];
+  String(text || ' ').slice(0, 120).split('\n').forEach(function(par){
+    var gl = shapeLine(F, par || ' '), start = 0, base = 0;
+    for (var i = 0; i < gl.length; i++){
+      if (gl[i].x + gl[i].adv - base > maxW && i > start){
+        var j = i; while (j > start + 1 && gl[j].c === gl[j - 1].c) j--;   // ตัดที่ขอบตัวอักษร ไม่ตัดกลางสระ
+        lines.push(gl.slice(start, j).map(function(q){ return { g:q.g, x:q.x - base, y:q.y }; }));
+        start = j; base = gl[j - 1].x + gl[j - 1].adv;
+      }
+    }
+    lines.push(gl.slice(start).map(function(q){ return { g:q.g, x:q.x - base, y:q.y }; }));
+  });
+  var H = Math.ceil(lines.length * lh + pad * 2);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px';
+  var c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  c.imageSmoothingQuality = 'high';
+  lines.forEach(function(line, li){
+    var baseY = pad + li * lh + M.asc * sc * 1.05;
+    line.forEach(function(q){
+      var r = M.g[q.g]; if (!r) return;
+      c.drawImage(F.img, r[0], r[1], r[2], r[3], pad + q.x * sc + r[4] * k, baseY - q.y * sc - r[5] * k, r[2] * k, r[3] * k);
+    });
+  });
+  c.globalCompositeOperation = 'source-in'; c.fillStyle = '#3d3a33'; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over';
+}
 
 load();
 })();
