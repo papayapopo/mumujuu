@@ -13,6 +13,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+  /* ฟอนต์ถั่วลันเตาของร้านเอง ตัดเหลือเฉพาะตัวอักษรของหัวข้อ/ปุ่ม (tools/make_webfont.py) */
+  @font-face{font-family:'LantaoHead';src:url('fonts/lantao-head.woff2') format('woff2');font-weight:400 800;font-display:swap}
   :root{
     --olive:#8fa85a; --olive-d:#5f7a33; --olive-l:#e9f0da; --berry:#b4434f; --berry-l:#f8e3e5;
     --cream:#fffdf7; --ink:#3d3a33; --muted:#8a8578; --line:#e6e0cf; --r:18px;
@@ -25,6 +27,10 @@
   button{font:inherit;cursor:pointer}
   .wrap{max-width:980px;margin:0 auto;padding:0 18px}
   [hidden]{display:none!important}
+  h1,h2,h3,.brand,.step b,.card .n,.card .e,.lic .t,.btn,.amt,.line-fab,.back,.sum .tot{font-family:'LantaoHead','Mali',system-ui,sans-serif;font-weight:400}
+  h1{letter-spacing:.5px;font-size:clamp(32px,7vw,52px)!important}
+  h2{font-size:26px}
+  .btn{font-size:19px}
 
   header.top{position:relative;overflow:hidden;background:var(--olive);color:#fff;padding:26px 0 54px}
   header.top::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-38px;height:80px;background:var(--cream);border-radius:50%}

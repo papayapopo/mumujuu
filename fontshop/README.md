@@ -37,3 +37,8 @@
 - `config.js` ลิงก์หลังร้าน
 - `qrcode.js` ตัวสร้าง QR (MIT, Kazuhiko Arase)
 - `apps-script/Code.gs` หลังร้าน
+
+## ฟอนต์ถั่วลันเตาบนหน้าเว็บ
+หัวข้อและปุ่มใช้ฟอนต์ถั่วลันเตาของร้านเอง ไฟล์ `fonts/lantao-head.woff2` ตัดเหลือเฉพาะตัวอักษรที่หัวข้อใช้ (91 ตัว)
+ถ้ามีคนเอาไฟล์ไปก็พิมพ์คำอื่นไม่ได้ เพิ่มคำใหม่: แก้ `tools/make_webfont.py` แล้วรัน
+`python3 tools/make_webfont.py ThuaLantao-Bold.ttf`
