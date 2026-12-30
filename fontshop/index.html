@@ -158,7 +158,8 @@
   <h2>คำถามที่พบบ่อย</h2>
   <div class="faq">
     <details><summary>ไลเซนส์ "ใช้เอง" ใช้ทำงานขายได้ไหม</summary>ได้ค่ะ ใช้ได้ทั้งงานส่วนตัวและงานขาย สำหรับ 1 คน ลงได้ทุกเครื่องของตัวเอง ถ้าใช้กันในร้านหรือทีม 2 คนขึ้นไป เลือกไลเซนส์ร้านค้า</details>
-    <details><summary>ใช้กับ iPad ได้ไหม</summary>ได้ค่ะ ติดตั้งด้วยแอป iFont แล้วใช้ใน GoodNotes, Procreate, Canva ฯลฯ มีวิธีติดตั้งแบบละเอียดอยู่ในไฟล์ที่โหลดไป</details>
+    <details><summary>ใช้กับ iPad ได้ไหม</summary>ได้ค่ะ ติดตั้งด้วยแอป iFont แล้วใช้ใน GoodNotes, Procreate, Pages, Keynote ฯลฯ มีวิธีติดตั้งแบบละเอียดอยู่ในไฟล์ที่โหลดไป</details>
+    <details><summary>ใช้ใน Canva ได้ไหม</summary>ได้ค่ะ แต่ต้องเป็น <b>Canva แบบเสียเงิน</b> (Pro, Teams, Business ฯลฯ) เพราะ Canva ฟรีอัปโหลดฟอนต์เองไม่ได้ วิธีใส่: Canva → Brand (แบรนด์) → Fonts → Upload a font → เลือกไฟล์ .ttf</details>
     <details><summary>อยากใช้บนเว็บไซต์ แอป เกม หรือทำเทมเพลตขาย</summary>ต้องใช้ไลเซนส์เพิ่มค่ะ ทัก LINE มาขอใบเสนอราคาได้เลย</details>
     <details><summary>จ่ายแล้วแต่ยังโหลดไม่ได้</summary>ถ้าระบบยังเช็คสลิปไม่ผ่าน ออเดอร์จะรอแอดมินตรวจ ได้ลิงก์ทางอีเมลเมื่อตรวจเสร็จ หรือทัก LINE พร้อมเลขออเดอร์ได้เลยค่ะ</details>
     <details><summary>ส่งไฟล์ฟอนต์ให้เพื่อนได้ไหม</summary>ไม่ได้นะคะ ไฟล์ใช้ได้เฉพาะผู้ซื้อ (หรือร้านที่ซื้อ) เท่านั้น งานที่ทำเสร็จแล้วส่งให้ลูกค้าได้ปกติ</details>
@@ -313,6 +314,7 @@ function showFont(f){
       return '<label class="lic"><input type="radio" name="lic" value="' + esc(l.id) + '"' + (cur.lic && cur.lic.id === l.id ? ' checked' : '') + '>' +
         '<div class="t"><span>' + esc(l.name) + '</span>' + priceHtml(f, l.mult) + '</div><div class="w">' + esc(l.who) + '</div></label>';
     }).join('') +
+    '<div class="quote">💡 ใช้ใน Canva ต้องเป็น <b>Canva แบบเสียเงิน</b> (Pro ขึ้นไป) ถึงจะอัปโหลดฟอนต์เองได้ ส่วน GoodNotes, Procreate, Word และแอปอื่น ๆ ใช้ได้ปกติ</div>' +
     (quote.length ? '<div class="quote">ต้องการ ' + quote.map(function(l){ return esc(l.name.replace(/^เพิ่ม:\s*/, '')); }).join(' · ') +
       ' หรือบริษัทพนักงานเยอะ ' + (cfg.lineUrl ? '<a href="' + esc(lineLink(cfg.lineUrl)) + '" target="_blank" rel="noopener">ทัก LINE ขอใบเสนอราคา</a>' : 'ทักมาขอใบเสนอราคาได้เลย') + '</div>' : '') +
     (cfg.open ? '<button class="btn" data-act="toInfo">ซื้อเลย</button>' : '<button class="btn" disabled>ร้านปิดรับออเดอร์ชั่วคราว</button>'));
