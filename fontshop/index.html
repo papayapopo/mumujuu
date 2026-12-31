@@ -217,13 +217,26 @@ var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, fun
 var baht = function(n){ return '฿' + Number(n).toLocaleString('th-TH'); };
 $('yr').textContent = new Date().getFullYear();
 
+/* ข้อความตั้งต้นในกล่องลองพิมพ์ ของแต่ละฟอนต์ (เหมือนสไลด์ IG หน้า 3) */
+var SAMPLE = {
+  thualantao:'ถั่วสามเม็ด อยู่ฝักเดียวกัน\nWrite it cute, keep it sweet',
+  thuapaep:'ขนมถั่วแปบ หอมหวานมัน\nLittle notes, big smiles',
+  thuadaeng:'ถั่วแดงหวาน ๆ ละมุนใจ\nHave a sweet day!'
+};
+
 /* ---------- ต่อหลังร้าน ---------- */
 var DEMO_CFG = {
   shopName:'Mumujuu Studio', open:true, promptpay:'0812345678', payName:'(ตัวอย่าง)', lineUrl:'', igUrl:'https://www.instagram.com/mmumujuu/',
   notice:'', maxDownloads:10, linkDays:30,
   fonts:[{ id:'thualantao', th:'ถั่วลันเตา', en:'Thua Lantao', price:199, promo:0,
            desc:'ฟอนต์ลายมือไทย กลม ๆ ใส ๆ น่ารัก เส้นบางอ่านง่าย มี 2 น้ำหนัก (Regular + Bold) ไทย + English ครบ',
-           images:['lantao-1.jpg','lantao-2.jpg','lantao-3.jpg','lantao-4.jpg','lantao-5.jpg','lantao-6.jpg','lantao-7.jpg','lantao-8.jpg'] }],
+           images:['lantao-1.jpg','lantao-2.jpg','lantao-3.jpg','lantao-4.jpg','lantao-5.jpg','lantao-6.jpg','lantao-7.jpg','lantao-8.jpg'] },
+         { id:'thuapaep', th:'ถั่วแปบ', en:'Thuapaep', price:199, promo:0,
+           desc:'ฟอนต์ลายมือไทย ลายมือเรียบร้อย อ่านง่าย มี 2 น้ำหนัก (Regular + Bold) ไทย + English ครบ',
+           images:['paep-1.jpg','paep-2.jpg','paep-3.jpg','paep-4.jpg','paep-5.jpg','paep-6.jpg','paep-7.jpg','paep-8.jpg'] },
+         { id:'thuadaeng', th:'ถั่วแดง', en:'Thua Daeng', price:199, promo:0,
+           desc:'ฟอนต์ลายมือไทย เส้นหนา กลม ๆ อ่านชัด มี 2 น้ำหนัก (Regular + Bold) ไทย + English ครบ',
+           images:['daeng-1.jpg','daeng-2.jpg','daeng-3.jpg','daeng-4.jpg','daeng-5.jpg','daeng-6.jpg','daeng-7.jpg','daeng-8.jpg'] }],
   licenses:[
     { id:'personal', name:'ใช้เอง', mult:1, who:'1 คน ใช้ได้ทั้งงานส่วนตัวและงานขาย ลงได้ทุกเครื่องของตัวเอง', online:true },
     { id:'shop', name:'ร้านค้า', mult:3, who:'ร้านหรือทีม 2 คนขึ้นไป ที่ยังไม่จดเป็นบริษัท ลงได้ทุกเครื่องของร้าน', online:true },
@@ -328,7 +341,7 @@ function showFont(f){
     '<div class="gallery">' + f.images.map(function(i){ return '<img src="' + esc(img(i)) + '" alt="">'; }).join('') + '</div>' +
     '<p>' + esc(f.desc) + '</p>' +
     '<div class="tester" id="tester" hidden><h4>ลองพิมพ์ดู ✍️</h4>' +
-      '<textarea id="tText" rows="2" maxlength="120">ถั่วสามเม็ด อยู่ฝักเดียวกัน\nLike peas in a pod!</textarea>' +
+      '<textarea id="tText" rows="2" maxlength="120">' + esc(SAMPLE[f.id] || 'ฟอนต์ลายมือไทย\nHello, have a nice day!') + '</textarea>' +
       '<div class="row"><span class="seg" id="tW"><button data-w="regular" class="on">Regular</button> <button data-w="bold">Bold</button></span>' +
       '<input type="range" id="tSize" min="20" max="72" value="36" aria-label="ขนาด"></div>' +
       '<canvas id="tCanvas"></canvas><div class="note">ภาพตัวอย่างจากฟอนต์จริง ซื้อแล้วได้ไฟล์ .ttf ไปติดตั้งในเครื่องค่ะ</div></div>' +
@@ -354,7 +367,7 @@ function showInfo(){
     summary() +
     '<label class="f" for="fName">ชื่อ</label><input class="i" id="fName" autocomplete="name" value="' + esc(cur.name || '') + '">' +
     '<label class="f" for="fEmail">อีเมล <small>(ส่งลิงก์ดาวน์โหลดไปที่นี่)</small></label><input class="i" id="fEmail" type="email" inputmode="email" autocomplete="email" value="' + esc(cur.email || '') + '">' +
-    '<label class="f" for="fContact">LINE ID หรือเบอร์โทร <small>(ไม่บังคับ เผื่อติดต่อกลับ)</small></label><input class="i" id="fContact" value="' + esc(cur.contact || '') + '">' +
+    '<div class="muted" style="margin-top:8px">มีคำถามหรือติดปัญหา ' + (cfg.lineUrl ? '<a href="' + esc(lineLink(cfg.lineUrl)) + '" target="_blank" rel="noopener">ทัก LINE Official ของร้าน</a>' : 'ทัก LINE Official ของร้าน') + ' ได้เลยค่ะ</div>' +
     (biz ? '<label class="f" for="fBill">ชื่อร้าน / บริษัท ที่ใช้ฟอนต์</label><input class="i" id="fBill" value="' + esc(cur.billTo || '') + '">' : '') +
     '<label class="agree"><input type="checkbox" id="fAgree"' + (cur.agree ? ' checked' : '') + '><span>ฉันเข้าใจว่าไฟล์ฟอนต์ใช้ได้ตามไลเซนส์ที่เลือก และจะไม่ส่งไฟล์ต่อให้คนอื่น</span></label>' +
     '<div class="err" id="err"></div>' +
@@ -366,7 +379,7 @@ function summary(){
          '<div class="tot"><span>ยอดชำระ</span><span>' + baht(amt) + '</span></div></div>';
 }
 function readInfo(){
-  cur.name = $('fName').value.trim(); cur.email = $('fEmail').value.trim(); cur.contact = $('fContact').value.trim();
+  cur.name = $('fName').value.trim(); cur.email = $('fEmail').value.trim(); cur.contact = '';
   cur.billTo = $('fBill') ? $('fBill').value.trim() : ''; cur.agree = $('fAgree').checked;
   if (!cur.name) return 'กรุณาใส่ชื่อ';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cur.email)) return 'อีเมลไม่ถูกต้อง';
