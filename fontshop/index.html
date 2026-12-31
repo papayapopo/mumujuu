@@ -8,7 +8,7 @@
 <meta property="og:title" content="ร้านฟอนต์ลายมือ · Mumujuu Studio">
 <meta property="og:description" content="ฟอนต์ลายมือไทย ซื้อแล้วโหลดได้เลย ใช้ได้ทั้งงานส่วนตัวและพาณิชย์">
 <meta property="og:image" content="img/lantao-1.jpg">
-<meta name="theme-color" content="#8fa85a">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
@@ -16,12 +16,14 @@
   /* ฟอนต์ถั่วลันเตาของร้านเอง ตัดเหลือเฉพาะตัวอักษรของหัวข้อ/ปุ่ม (tools/make_webfont.py) */
   @font-face{font-family:'LantaoHead';src:url('fonts/lantao-head.woff2') format('woff2');font-weight:400 800;font-display:swap}
   :root{
-    --olive:#8fa85a; --olive-d:#5f7a33; --olive-l:#e9f0da; --berry:#b4434f; --berry-l:#f8e3e5;
-    --cream:#fffdf7; --ink:#3d3a33; --muted:#8a8578; --line:#e6e0cf; --r:18px;
+    /* โทนเดียวกับชุดรูป IG กระดาษขาว (ถั่วลันเตา: เขียว ม่วงลาเวนเดอร์ ส้ม) */
+    --olive:#3A7D40; --olive-d:#2E6634; --olive-l:#EEF6E8; --berry:#E07B2E; --berry-l:#FDEFE3;
+    --lav:#6B4A9C; --hl:rgba(200,230,180,.75); --hlb:rgba(190,214,238,.65);
+    --cream:#ffffff; --ink:#2b2b2b; --muted:#8a8680; --line:#ECE9E4; --r:18px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
-  body{font-family:'Mali',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;font-size:16px;
+  body{font-family:'Mali',system-ui,sans-serif;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");line-height:1.55;font-size:16px;
        padding-bottom:calc(90px + env(safe-area-inset-bottom))}
   a{color:var(--olive-d)}
   button{font:inherit;cursor:pointer}
@@ -32,35 +34,46 @@
   h2{font-size:26px}
   .btn{font-size:19px}
 
-  header.top{position:relative;overflow:hidden;background:var(--olive);color:#fff;padding:26px 0 54px}
-  header.top::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-38px;height:80px;background:var(--cream);border-radius:50%}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:.3px;opacity:.95}
-  .brand .dot{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:16px}
-  header h1{font-size:clamp(28px,6vw,44px);margin:14px 0 4px;line-height:1.2}
-  header p{margin:0;opacity:.95}
-  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .pill{background:rgba(255,255,255,.22);border-radius:99px;padding:4px 12px;font-size:13px}
-
+  header.top{position:relative;text-align:center;padding:34px 0 26px;overflow:hidden}
+  .brand{display:inline-flex;align-items:center;gap:8px;font-size:17px;color:var(--olive)}
+  .hl{background:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 88%,transparent 88%);border-radius:6px;padding:0 10px}
+  .hl.b{background:linear-gradient(transparent 12%,var(--hlb) 12%,var(--hlb) 88%,transparent 88%)}
+  .newf{display:inline-block;margin-top:14px;color:var(--lav);font-family:'LantaoHead','Mali',sans-serif;font-size:19px}
+  header h1{margin:6px 0 0;line-height:1.15;color:var(--olive)}
+  header h1 .l2{display:block;color:var(--lav);font-size:.78em}
+  header p{margin:8px 0 0;color:var(--berry);font-weight:600}
+  .pill-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:14px;font-weight:600;font-size:14px}
+  .pill-row .h{color:var(--olive)}.pill-row .h.v{color:var(--lav)}
+  .stk{position:absolute;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+  .peas{width:clamp(110px,22vw,170px);position:absolute;right:4%;bottom:6px;transform:rotate(-6deg);pointer-events:none}
+  @media(max-width:600px){.peas{position:static;display:block;margin:12px auto 0;width:130px}}
   .notice{background:var(--berry-l);color:var(--berry);border-radius:var(--r);padding:12px 16px;margin:6px 0 16px;font-weight:600}
   .demo{background:#fff6d6;color:#7a5b00;border:1.5px dashed #e3c35b;border-radius:var(--r);padding:10px 14px;margin:6px 0 16px;font-size:14px}
 
-  h2{font-size:22px;margin:22px 0 12px}
+  h2{font-size:26px;margin:30px 0 14px;text-align:center;color:var(--olive)}
+  h2:nth-of-type(even){color:var(--lav)}
+  h2 span{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 92%,transparent 92%);padding:0 8px;border-radius:4px}
+  h2:nth-of-type(even) span{background:linear-gradient(transparent 55%,var(--hlb) 55%,var(--hlb) 92%,transparent 92%)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-  .card{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:left;padding:0;color:inherit;
+  .card{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 4px 14px rgba(60,50,40,.06);text-align:left;padding:0;color:inherit;
         transition:transform .15s,box-shadow .15s}
-  .card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(95,122,51,.12)}
+  .card:hover{transform:translateY(-2px) rotate(-.4deg);box-shadow:0 10px 22px rgba(58,125,64,.14)}
   .card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--olive-l)}
   .card .b{padding:12px 14px 14px}
-  .card .n{font-weight:700;font-size:18px}
+  .card .n{font-weight:700;font-size:20px;color:var(--olive)}
   .card .e{color:var(--muted);font-size:13px}
   .price{font-weight:700;color:var(--berry)}
   .price s{color:var(--muted);font-weight:400;margin-right:6px;font-size:.9em}
 
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:8px 0 10px}
-  .step{background:var(--olive-l);border-radius:var(--r);padding:14px 16px}
-  .step b{display:block;color:var(--olive-d)}
+  .step{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:14px 16px 14px 56px;position:relative}
+  .step::before{content:'✓';position:absolute;left:16px;top:15px;width:28px;height:28px;border-radius:50%;background:var(--olive);color:#fff;font:bold 17px/28px sans-serif;text-align:center}
+  .step:nth-child(even)::before{background:var(--lav)}
+  .step b{display:block;color:var(--olive);font-size:18px}
+  .step:nth-child(even) b{color:var(--lav)}
   .faq details{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px}
-  .faq summary{font-weight:600;cursor:pointer}
+  .faq summary{font-weight:600;cursor:pointer;color:var(--ink)}
+  .faq summary::marker{color:var(--berry)}
 
   /* หน้าสินค้า + ชำระเงิน */
   .sheet{position:fixed;inset:0;background:rgba(61,58,51,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
@@ -120,19 +133,24 @@
   .line-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;background:#06c755;color:#fff;
             text-decoration:none;font-weight:700;border-radius:99px;padding:12px 18px;box-shadow:0 6px 18px rgba(6,199,85,.35);display:flex;gap:8px;align-items:center}
   .line-fab svg{width:22px;height:22px}
-  footer{margin-top:40px;padding:24px 0;color:var(--muted);font-size:13px;text-align:center}
+  footer{position:relative;margin-top:40px;padding:56px 0 24px;color:var(--muted);font-size:13px;text-align:center}
+  footer .handle{font-family:'LantaoHead','Mali',sans-serif;font-size:22px;color:var(--olive);text-decoration:none}
   .orders a{display:block;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px;text-decoration:none;color:inherit}
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute"><defs><filter id="wb" x="-30%" y="-30%" width="160%" height="160%"><feMorphology in="SourceAlpha" operator="dilate" radius="6" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
 <header class="top">
+  <svg class="stk" style="left:4%;top:18px;transform:rotate(-10deg)" width="44" height="44" viewBox="-8 -8 116 116"><g filter="url(#wb)"><path d="M50 84 C14 60 8 34 26 24 C38 18 50 30 50 30 C50 30 62 18 74 24 C92 34 86 60 50 84Z" fill="#F6A3B5" stroke="#3b2622" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></svg><svg class="stk" style="right:5%;top:22px;transform:rotate(12deg)" width="44" height="44" viewBox="-8 -8 116 116"><g filter="url(#wb)"><path d="M50 10 L61 38 L91 40 L67 59 L75 88 L50 71 L25 88 L33 59 L9 40 L39 38Z" fill="#FFD86B" stroke="#3b2622" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></svg><svg class="stk" style="left:7%;bottom:22px;transform:rotate(0deg)" width="40" height="40" viewBox="-8 -8 116 116"><g filter="url(#wb)"><circle cx="74.0" cy="50.0" r="17" fill="#B9D4F2" stroke="#3b2622" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="57.4" cy="72.8" r="17" fill="#B9D4F2" stroke="#3b2622" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="30.6" cy="64.1" r="17" fill="#B9D4F2" stroke="#3b2622" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="30.6" cy="35.9" r="17" fill="#B9D4F2" stroke="#3b2622" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="57.4" cy="27.2" r="17" fill="#B9D4F2" stroke="#3b2622" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="50" cy="50" r="13" fill="#FFE08A" stroke="#3b2622" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></svg><svg class="stk" style="right:24%;bottom:8px;transform:rotate(10deg)" width="34" height="34" viewBox="-8 -8 116 116"><g filter="url(#wb)"><path d="M20 80 C20 40 50 15 85 15 C85 55 60 80 20 80Z" fill="#A8CF8E" stroke="#3b2622" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 75 L70 30" fill="none" stroke="#3b2622" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></svg>
   <div class="wrap">
-    <div class="brand"><span class="dot">🫛</span><span id="shopName">Mumujuu Studio</span></div>
-    <h1>ฟอนต์ลายมือไทย<br>เขียนเองทุกตัว ✍️</h1>
+    <div class="brand" id="shopName">Mumujuu Studio</div><br>
+    <span class="newf hl">NEW FONT ฟอนต์ใหม่</span>
+    <h1>ฟอนต์ลายมือไทย<span class="l2">เขียนเองทุกตัว</span></h1>
     <p>ซื้อแล้วดาวน์โหลดได้เลย ไม่ต้องรอแอดมิน</p>
-    <div class="pill-row"><span class="pill">ไทย + English</span><span class="pill">ใช้ได้ทั้งส่วนตัวและพาณิชย์</span><span class="pill">iPad · iPhone · Mac · Windows</span></div>
+    <div class="pill-row"><span><span class="h">♥</span> ไทย + English</span><span><span class="h v">♥</span> ใช้ได้ทั้งส่วนตัวและพาณิชย์</span><span><span class="h">♥</span> iPad · iPhone · Mac · Windows</span></div>
   </div>
+  <img class="peas" src="img/peas-sticker.png" alt="">
 </header>
 
 <main class="wrap">
@@ -140,14 +158,14 @@
   <div id="notice" class="notice" hidden></div>
 
   <div id="myOrders" class="orders" hidden>
-    <h2>ออเดอร์ของฉัน</h2>
+    <h2><span>ออเดอร์ของฉัน</span></h2>
     <div id="myOrderList"></div>
   </div>
 
-  <h2>ฟอนต์ทั้งหมด</h2>
+  <h2><span>ฟอนต์ทั้งหมด</span></h2>
   <div id="grid" class="grid"><p class="muted">กำลังโหลด...</p></div>
 
-  <h2>ซื้อยังไง</h2>
+  <h2><span>ซื้อยังไง</span></h2>
   <div class="steps">
     <div class="step"><b>1. เลือกฟอนต์และไลเซนส์</b>ใช้เอง ร้านค้า หรือบริษัท</div>
     <div class="step"><b>2. สแกนจ่ายพร้อมเพย์</b>ยอดเงินขึ้นใน QR ให้แล้ว</div>
@@ -155,7 +173,7 @@
     <div class="step"><b>4. กดดาวน์โหลด</b>ได้ลิงก์ทางอีเมลด้วย เผื่อโหลดใหม่</div>
   </div>
 
-  <h2>คำถามที่พบบ่อย</h2>
+  <h2><span>คำถามที่พบบ่อย</span></h2>
   <div class="faq">
     <details><summary>ไลเซนส์ "ใช้เอง" ใช้ทำงานขายได้ไหม</summary>ได้ค่ะ ใช้ได้ทั้งงานส่วนตัวและงานขาย สำหรับ 1 คน ลงได้ทุกเครื่องของตัวเอง ถ้าใช้กันในร้านหรือทีม 2 คนขึ้นไป เลือกไลเซนส์ร้านค้า</details>
     <details><summary>ใช้กับ iPad ได้ไหม</summary>ได้ค่ะ ติดตั้งด้วยแอป iFont แล้วใช้ใน GoodNotes, Procreate, Pages, Keynote ฯลฯ มีวิธีติดตั้งแบบละเอียดอยู่ในไฟล์ที่โหลดไป</details>
@@ -167,8 +185,9 @@
 </main>
 
 <footer>
+  <svg class="stk" style="left:8%;top:10px;transform:rotate(-8deg)" width="36" height="36" viewBox="-8 -8 116 116"><g filter="url(#wb)"><path d="M50 10 L61 38 L91 40 L67 59 L75 88 L50 71 L25 88 L33 59 L9 40 L39 38Z" fill="#FFD86B" stroke="#3b2622" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></svg><svg class="stk" style="right:8%;top:14px;transform:rotate(10deg)" width="36" height="36" viewBox="-8 -8 116 116"><g filter="url(#wb)"><path d="M50 84 C14 60 8 34 26 24 C38 18 50 30 50 30 C50 30 62 18 74 24 C92 34 86 60 50 84Z" fill="#F6A3B5" stroke="#3b2622" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></svg>
   <div>© <span id="yr"></span> Mumujuu Studio · ฟอนต์ทุกตัวเขียนด้วยมือ</div>
-  <div style="margin-top:6px"><a id="igLink" href="https://www.instagram.com/mmumujuu/" target="_blank" rel="noopener">IG @mmumujuu</a></div>
+  <div style="margin-top:6px"><a id="igLink" class="handle" href="https://www.instagram.com/mmumujuu/" target="_blank" rel="noopener">@mmumujuu</a></div>
 </footer>
 
 <a id="lineFab" class="line-fab" href="#" target="_blank" rel="noopener" hidden>
@@ -200,7 +219,7 @@ var DEMO_CFG = {
   notice:'', maxDownloads:10, linkDays:30,
   fonts:[{ id:'thualantao', th:'ถั่วลันเตา', en:'Thua Lantao', price:199, promo:0,
            desc:'ฟอนต์ลายมือไทย กลม ๆ ใส ๆ น่ารัก เส้นบางอ่านง่าย มี 2 น้ำหนัก (Regular + Bold) ไทย + English ครบ',
-           images:['lantao-1.jpg','lantao-2.jpg','lantao-3.jpg','lantao-4.jpg','lantao-5.jpg','lantao-6.jpg'] }],
+           images:['lantao-1.jpg','lantao-2.jpg','lantao-3.jpg','lantao-4.jpg','lantao-5.jpg','lantao-6.jpg','lantao-7.jpg','lantao-8.jpg'] }],
   licenses:[
     { id:'personal', name:'ใช้เอง', mult:1, who:'1 คน ใช้ได้ทั้งงานส่วนตัวและงานขาย ลงได้ทุกเครื่องของตัวเอง', online:true },
     { id:'shop', name:'ร้านค้า', mult:3, who:'ร้านหรือทีม 2 คนขึ้นไป ที่ยังไม่จดเป็นบริษัท ลงได้ทุกเครื่องของร้าน', online:true },
