@@ -18,6 +18,9 @@
 
 const TAB = { settings: 'ตั้งค่า', fonts: 'ฟอนต์', licenses: 'ไลเซนส์', orders: 'ออเดอร์' };
 const TZ = 'Asia/Bangkok';
+// ใช้ได้ทั้งแบบผูกกับชีตและแบบโปรเจกต์แยก
+const SHEET_ID = '1uZs_Pp6EmJy6MFk0cF0rp3S2tgutHfcD2Wn3zhnNSkk';
+function ss_() { return SpreadsheetApp.getActive() || SpreadsheetApp.openById(SHEET_ID); }
 
 const SETTING_ROWS = [
   ['shopName',     'ชื่อร้าน',                         'Mumujuu Studio'],
@@ -85,7 +88,7 @@ function doPost(e) {
 /* ---------- อ่านชีต ---------- */
 
 function getSettings_() {
-  const sv = SpreadsheetApp.getActive().getSheetByName(TAB.settings).getDataRange().getValues();
+  const sv = ss_().getSheetByName(TAB.settings).getDataRange().getValues();
   const s = {};
   SETTING_ROWS.forEach(([key, label, def]) => {
     const row = sv.find(r => String(r[0]).trim() === label);
@@ -98,7 +101,7 @@ function getSettings_() {
   return s;
 }
 function getFonts_() {
-  const v = SpreadsheetApp.getActive().getSheetByName(TAB.fonts).getDataRange().getValues().slice(1);
+  const v = ss_().getSheetByName(TAB.fonts).getDataRange().getValues().slice(1);
   return v.filter(r => String(r[0]).trim()).map(r => ({
     id: String(r[0]).trim(), th: String(r[1]).trim(), en: String(r[2]).trim(), desc: String(r[3] || '').trim(),
     price: Number(r[4]) || 0, promo: Number(r[5]) || 0, file: String(r[6] || '').trim(),
@@ -106,7 +109,7 @@ function getFonts_() {
   }));
 }
 function getLicenses_() {
-  const v = SpreadsheetApp.getActive().getSheetByName(TAB.licenses).getDataRange().getValues().slice(1);
+  const v = ss_().getSheetByName(TAB.licenses).getDataRange().getValues().slice(1);
   return v.filter(r => String(r[0]).trim()).map(r => ({
     id: String(r[0]).trim(), name: String(r[1]).trim(), mult: Number(r[2]) || 0,
     who: String(r[3] || '').trim(), online: r[4] === true
@@ -152,7 +155,7 @@ function createOrder(o) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const sh = SpreadsheetApp.getActive().getSheetByName(TAB.orders);
+    const sh = ss_().getSheetByName(TAB.orders);
     const last = sh.getLastRow();
     if (last > 1) {
       const hashes = sh.getRange(2, C.hash, last - 1, 1).getValues().map(r => r[0]);
@@ -311,7 +314,7 @@ function nextOrderNo_(sh) {
 function newToken_() { return Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '').slice(0, 8); }
 function findRow_(col, value) {
   if (!value) return null;
-  const sh = SpreadsheetApp.getActive().getSheetByName(TAB.orders);
+  const sh = ss_().getSheetByName(TAB.orders);
   const last = sh.getLastRow();
   if (last < 2) return null;
   const vals = sh.getRange(2, 1, last - 1, ORDER_HEAD.length).getValues();
@@ -367,12 +370,12 @@ function onOpen() {
 
 function setupOnce() {
   ensureSheets_();
-  const ss = SpreadsheetApp.getActive();
+  const ss = ss_();
   ScriptApp.getProjectTriggers().forEach(t => { if (t.getHandlerFunction() === 'onOrderEdit') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('onOrderEdit').forSpreadsheet(ss).onEdit().create();
   slipFolder_();
   MailApp.getRemainingDailyQuota();   // ขอสิทธิ์ส่งอีเมลไว้ตั้งแต่ตอนนี้
-  SpreadsheetApp.getUi().alert('ตั้งค่าเรียบร้อย ✅\nต่อไป: Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone)');
+  try { SpreadsheetApp.getUi().alert('ตั้งค่าเรียบร้อย ✅\nต่อไป: Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone)'); } catch (e) { console.log('ตั้งค่าเรียบร้อย ✅'); }
 }
 
 function prompt_(title, msg, prop) {
@@ -429,7 +432,7 @@ function showApiLink() {
 /* ---------- สร้างแท็บเริ่มต้น ---------- */
 
 function ensureSheets_() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = ss_();
   let sh;
   if (!ss.getSheetByName(TAB.settings)) {
     sh = ss.insertSheet(TAB.settings, 0);
